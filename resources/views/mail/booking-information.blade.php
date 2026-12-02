@@ -41,6 +41,15 @@
                                                         style="box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';font-size:16px;line-height:1.5em;margin-top:0;text-align:left">
                                                         {{ $data['message'] }}</p>
 
+                                                    @if (!empty($data['agreements']))
+                                                    <p style="font-size:16px;line-height:1.5em;margin-top:0;text-align:left">Daftar persetujuan:</p>
+                                                    <ul style="font-size:16px;line-height:1.5em;text-align:left">
+                                                        @foreach ($data['agreements'] as $agreement)
+                                                        <li>{{ $agreement['name'] }} - {{ $agreement['status'] }}</li>
+                                                        @endforeach
+                                                    </ul>
+                                                    @endif
+
                                                     <p
                                                         style="box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';font-size:16px;line-height:1.5em;margin-top:0;text-align:left">
                                                         Regards,<br>

@@ -272,13 +272,23 @@ class BorrowedRoomController extends BaseController
 
     private function notifyUserBookingStatus(BorrowedRoom $borrowedRoom, string $statusMessage)
     {
-        $borrowedRoom->load('room');
+        $borrowedRoom->load('room', 'borrowedRoomAgreements.createdBy');
         $user = User::find($borrowedRoom->borrowed_by_user_id);
+
+        $agreements = $borrowedRoom->borrowedRoomAgreements->map(function ($agreement) {
+            return [
+                'name' => $agreement->createdBy->name ?? '-',
+                'status' => $agreement->agreement_status === BorrowedRoomAgreement::AGREEMENT_STATUS_ACCEPTED
+                    ? 'Menyetujui'
+                    : 'Menolak',
+            ];
+        })->all();
 
         Mail::to($user->email)->send(new BookingRoomInformationMailClass([
             'name' => $user->name,
             'view' => 'mail.booking-information',
             'message' => "Booking Anda untuk {$borrowedRoom->event_name} pada ruangan {$borrowedRoom->room->name} telah {$statusMessage}",
+            'agreements' => $agreements,
             'link' => env('FE_APP_URL') . '/room-request/' . $borrowedRoom->id
         ]));
     }
