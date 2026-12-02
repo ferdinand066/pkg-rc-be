@@ -108,12 +108,13 @@ class BorrowedRoomController extends BaseController
 
         if ($previousBorrowedRoom->borrowed_status === BorrowedRoom::BORROWED_STATUS_ACCEPTED) {
             $admins = $userService->getAdmins();
+            $deleter = Auth::user();
 
             foreach ($admins as $admin) {
                 Mail::to($admin->email)->send(new DeleteBookingRoomInformationMailClass(([
                     'name' => $admin->name,
                     'view' => 'mail.booking-information',
-                    'message' => "Booking untuk {$previousBorrowedRoom->event_name} di ruangan {$previousBorrowedRoom->room->name} pada {$previousBorrowedRoom->borrowed_date} {$previousBorrowedRoom->start_borrowing_time} sampai {$previousBorrowedRoom->end_event_time} telah dibatalkan",
+                    'message' => "Booking untuk {$previousBorrowedRoom->event_name} di ruangan {$previousBorrowedRoom->room->name} pada {$previousBorrowedRoom->borrowed_date} {$previousBorrowedRoom->start_borrowing_time} sampai {$previousBorrowedRoom->end_event_time} telah dibatalkan oleh {$deleter->name} ({$deleter->email})",
                     'link' => env('FE_APP_URL') . '/room-request'
                 ])));
             }
